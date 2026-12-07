@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'" />
+  <title>Timer</title>
+  <link rel="stylesheet" href="widget.css" />
+</head>
+<body>
+  <div id="root" class="root">
+    <!-- Compact pill (click = pause/resume, drag = move) -->
+    <div id="pill" class="pill" title="Click to pause / resume · drag to move">
+      <svg class="face" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="12" class="face-bg" />
+        <g class="face-smile">
+          <circle cx="8.3" cy="9.5" r="1.7" class="face-fg" />
+          <circle cx="15.7" cy="9.5" r="1.7" class="face-fg" />
+          <path id="mouth" d="M7 14 Q12 19 17 14" class="face-line" />
+        </g>
+        <g class="face-pause">
+          <rect x="8" y="7" width="2.8" height="10" rx="1" class="face-fg" />
+          <rect x="13.2" y="7" width="2.8" height="10" rx="1" class="face-fg" />
+        </g>
+      </svg>
+      <div id="time" class="time" aria-live="off"></div>
+    </div>
+
+    <!-- Details panel (shown on hover) -->
+    <div id="panel" class="panel">
+      <div class="panel-status" id="status">Working on</div>
+      <div class="panel-title" id="title"></div>
+      <div class="panel-line" id="due"></div>
+      <div class="panel-line" id="total"></div>
+      <div class="panel-nudge" id="nudge"></div>
+      <div class="panel-actions">
+        <button id="pauseBtn" type="button" class="wbtn"></button>
+        <button id="doneBtn" type="button" class="wbtn wbtn-done" title="Mark the task done">
+          <svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" class="stroke" /></svg>Done
+        </button>
+        <button id="stopBtn" type="button" class="wbtn wbtn-stop" title="Stop and log the time">
+          <svg viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" class="fill" /></svg>Stop
+        </button>
+        <button id="pinBtn" type="button" class="wbtn wbtn-icon wbtn-pin" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M9 4h6l-1 5 3 3v2H7v-2l3-3zM12 14v6" class="stroke" /></svg>
+        </button>
+        <button id="openBtn" type="button" class="wbtn wbtn-icon" title="Open the To-Do app">
+          <svg viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4" class="stroke" /></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <script src="widget.js"></script>
+</body>
+</html>
